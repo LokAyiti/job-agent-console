@@ -1,0 +1,11 @@
+# FastAPI facade runtime dependencies.
+# The job_agent package dependencies are installed separately from
+# /app/job_agent/requirements.txt during the Docker build.
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# Testing
+pytest>=9.1.0
+pytest-asyncio>=1.4.0
+httpx>=0.27.0

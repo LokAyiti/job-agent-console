@@ -1,0 +1,16 @@
+/node_modules
+/.next
+/out
+
+# testing
+/coverage
+
+# env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# lock files are usually committed, but keep local choice
+# package-lock.json

@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JobAgentProfile",
+  "type": "object",
+  "required": ["personal_info", "preferences", "assets", "skills"],
+  "properties": {
+    "personal_info": {
+      "type": "object",
+      "required": ["name", "email"],
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "location": { "type": "string" },
+        "work_authorization": { "type": "string" }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "required": ["target_roles", "target_locations"],
+      "properties": {
+        "target_roles": { "type": "array", "items": { "type": "string" } },
+        "target_locations": { "type": "array", "items": { "type": "string" } },
+        "salary_floor_usd": { "type": "integer", "minimum": 0 },
+        "remote_preference": { "type": "string", "enum": ["any", "remote_only", "hybrid", "onsite"] },
+        "willing_to_relocate": { "type": "boolean" },
+        "fabrication_tolerance": { "type": "string", "enum": ["none", "moderate", "aggressive"] },
+        "greenhouse_boards": { "type": "array", "items": { "type": "string" } },
+        "lever_sites": { "type": "array", "items": { "type": "string" } },
+        "universal_urls": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "base_resume_dir": { "type": "string" },
+        "base_resume_template": { "type": "string" },
+        "base_resume_pdf": { "type": "string" },
+        "base_cover_letter_dir": { "type": "string" }
+      }
+    },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "experience_highlights": { "type": "array", "items": { "type": "string" } },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "degree": { "type": "string" },
+          "institution": { "type": "string" },
+          "year": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Dependencies
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+backend_api/__pycache__/
+backend_api/app/__pycache__/
+backend_api/app/*/__pycache__/
+backend_api/*.egg-info/
+backend_api/.venv/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data / logs / runtime
+/data/
+/logs/
+/resume/
+/job_descriptions/
+/profile.json
+.credential_key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage

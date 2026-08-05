@@ -1,0 +1,64 @@
+services:
+  backend_api:
+    build:
+      context: ./backend_api
+      dockerfile: Dockerfile
+    image: job-agent-console/backend:latest
+    container_name: job-agent-console-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - ENABLE_AUTO_SUBMIT=${ENABLE_AUTO_SUBMIT:-false}
+      - PROFILE_JSON=/app/data/profile.json
+      - BASE_RESUME_DIR=/app/base_resume
+      - BASE_RESUME_TEMPLATE=/app/base_resume/Resume AI Engineer.docx
+      - BASE_COVER_LETTER_DIR=/app/base_cover_letter
+      - RESUME_DIR=/app/resume
+      - LOG_FILE=/app/logs/applications.xlsx
+      - SQLITE_DB=/app/logs/job_queue.db
+      - SCREENSHOT_DIR=/app/logs/screenshots
+      - HTML_SNAPSHOT_DIR=/app/logs/html_snapshots
+      - JOB_DESCRIPTIONS_DIR=/app/job_descriptions
+      - AGENT_LOG_FILE=/app/logs/job_agent.log
+      - ADAPTER_DRAFTS_DIR=/app/data/adapter_drafts
+      - ADAPTER_REGISTRY_FILE=/app/data/adapter_drafts.json
+      - ADAPTER_PROMOTION_FILE=/app/data/promotion_status.json
+      - ANSWER_CACHE_FILE=/app/data/answer_cache.json
+      - SCRAPLING_SERVICE_URL=${SCRAPLING_SERVICE_URL:-http://scrapling-service:8723}
+      - SCRAPLING_USE_SERVICE=${SCRAPLING_USE_SERVICE:-false}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./resume:/app/resume
+      - ./base resume:/app/base_resume
+      - ./base cover letter:/app/base_cover_letter
+      - ./job_descriptions:/app/job_descriptions
+      - ./sample_data:/app/sample_data:ro
+    networks:
+      - job-agent-console-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: job-agent-console/frontend:latest
+    container_name: job-agent-console-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - API_URL=http://backend_api:8000
+    depends_on:
+      - backend_api
+    networks:
+      - job-agent-console-net
+    restart: unless-stopped
+
+networks:
+  job-agent-console-net:
+    driver: bridge
